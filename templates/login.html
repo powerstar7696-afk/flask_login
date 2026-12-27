@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <h2>Login</h2>
+
+        <input type="text"
+               id="username"
+               placeholder="Enter Username">
+
+        <input type="password"
+               id="password"
+               placeholder="Enter Password">
+
+        <button onclick="login()">Login</button>
+
+        <p id="result"></p>
+
+    </div>
+
+    <script>
+        function login() {
+
+            let username =
+                document.getElementById("username").value;
+
+            let password =
+                document.getElementById("password").value;
+
+            fetch("/login", {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    username: username,
+                    password: password
+                })
+            })
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                document.getElementById("result").innerText =
+                    data.message;
+
+            })
+
+            .catch(error => {
+                console.log(error);
+            });
+        }
+    </script>
+
+</body>
+</html>
